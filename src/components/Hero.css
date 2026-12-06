@@ -1,0 +1,294 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap');
+
+/* =========================
+   HERO BASE
+========================= */
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 620px;
+  overflow: hidden;
+  background: #000;
+  box-sizing: border-box;
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 35%,
+    rgba(0, 0, 0, 0.1) 50%,
+    rgba(0, 0, 0, 0.45) 75%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* =========================
+   HERO OVERLAY
+========================= */
+
+.hero-overlay {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+}
+
+/* =========================
+   HERO CONTENT
+========================= */
+
+.hero-content {
+  position: absolute;
+  left: clamp(20px, 2.3vw, 40px);
+  right: 24px;
+  top: 48%;
+  transform: translateY(-50%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  width: max-content;
+  max-width: calc(100% - 48px);
+
+  z-index: 2;
+
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.hero-title-mask {
+  overflow: hidden;
+  max-width: 100%;
+}
+
+/* =========================
+   HERO TITLE
+========================= */
+
+.hero-title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+
+  font-size: clamp(64px, 9vw, 150px);
+  line-height: 0.98;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  font-family: "Inter Tight", sans-serif;
+  color: #fff;
+
+  opacity: 0;
+  transform: translateY(110%);
+  transition:
+    opacity 0.8s ease,
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-title span {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero-title .red-dot {
+  display: inline;
+  color: #c00101;
+}
+
+/* =========================
+   TITLE REVEAL
+========================= */
+
+.hero.is-active .hero-title,
+.hero.is-visible .hero-title {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.15s;
+}
+
+/* =========================
+   HERO DESCRIPTION
+========================= */
+
+.hero-description-mask {
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.hero-description {
+  width: min(360px, 100%);
+  margin: 30px 0 0;
+
+  font-size: 17px;
+  line-height: 1.4;
+  color: #fff;
+
+  opacity: 0;
+  transform: translateX(-100%);
+  clip-path: inset(0 100% 0 0);
+}
+
+.hero.is-active .hero-description {
+  opacity: 1;
+  transform: translateX(0);
+  clip-path: inset(0 0 0 0);
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    clip-path 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+
+  transition-delay: 0.45s;
+}
+
+/* =========================
+   HERO BOTTOM
+========================= */
+
+.hero-bottom {
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  bottom: 28px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+
+  z-index: 3;
+}
+
+/* =========================
+   MENU OPEN
+========================= */
+
+.hero.menu-is-open .hero-content {
+  opacity: 0;
+  transform: translateY(-50%) scale(0.98);
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================
+   LAPTOP RESPONSIVE
+========================= */
+
+@media (max-width: 1440px) {
+
+  .hero-title {
+    font-size: clamp(64px, 9vw, 130px);
+  }
+
+  .hero-content {
+    left: 28px;
+  }
+
+  .hero-description {
+    font-size: 16px;
+    margin-top: 24px;
+  }
+}
+
+/* =========================
+   SHORT LAPTOP SCREEN
+========================= */
+
+@media (max-height: 800px) and (min-width: 769px) {
+
+  .hero {
+    min-height: 600px;
+  }
+
+  .hero-content {
+    top: 46%;
+  }
+
+  .hero-title {
+    font-size: clamp(60px, 8vw, 115px);
+  }
+
+  .hero-description {
+    margin-top: 20px;
+    font-size: 15px;
+  }
+
+  .hero-bottom {
+    bottom: 20px;
+  }
+}
+
+/* =========================
+   MOBILE / TABLET
+========================= */
+
+@media (max-width: 768px) {
+
+  .hero {
+    min-height: 560px;
+  }
+
+  .hero-overlay {
+    padding: 20px;
+  }
+
+  .hero-content {
+    left: 20px;
+    right: 20px;
+    top: 42%;
+    width: auto;
+    max-width: none;
+    transform: translateY(-50%);
+  }
+
+  .hero-title {
+    font-size: clamp(48px, 13vw, 82px);
+    line-height: 1;
+  }
+
+  .hero-description {
+    width: 100%;
+    max-width: 320px;
+    font-size: 14px;
+    line-height: 1.4;
+    margin-top: 15px;
+  }
+
+  .hero-bottom {
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    font-size: 9px;
+  }
+}

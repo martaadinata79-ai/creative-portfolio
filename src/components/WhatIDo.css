@@ -1,0 +1,499 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap');
+
+.what-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 100vh;
+
+  box-sizing: border-box;
+  padding: 90px 32px 32px;
+
+  overflow: hidden;
+
+  background: #000;
+  color: #fff;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.what-header {
+  display: flex;
+  justify-content: space-between;
+
+  font-size: 11px;
+  letter-spacing: 0.08em;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================
+   INTRO
+========================= */
+
+.what-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: clamp(70px, 9vh, 120px);
+}
+
+
+.what-intro h2 {
+  margin: 0;
+  font-family: "Inter Tight", sans-serif;
+  font-size: clamp(70px, 9vw, 150px);
+  line-height: 0.82;;
+  font-weight: 800;
+  text-transform: uppercase;
+
+}
+.what-intro p {
+  width: clamp(250px, 25vw, 400px);
+  margin: 0 6vw 5px 0;
+  font-size: clamp(16px, 1.25vw, 22px);
+  line-height: 1.4;
+  opacity: 0.6;
+}
+
+
+/* =========================
+   SERVICES
+========================= */
+
+.what-services {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 24px;
+
+  margin-top: clamp(60px, 8vh, 100px);
+}
+
+
+.what-service {
+  display: grid;
+
+  grid-template-columns: 25px 1fr;
+
+  gap: 10px;
+
+  padding-top: 14px;
+
+  border-top: 1px solid #c00101;
+}
+
+
+.what-service-number {
+  font-size: 10px;
+
+  opacity: 0.5;
+}
+
+
+.what-service h3 {
+  margin: 0 0 18px;
+
+  font-size: clamp(18px, 1.45vw, 25px);
+
+  line-height: 1.1;
+
+  font-weight: 500;
+
+  text-transform: uppercase;
+}
+
+
+.what-service ul {
+  list-style: none;
+
+  margin: 0;
+  padding: 0;
+}
+
+
+.what-service li {
+  font-size: clamp(14px, 1.05vw, 18px);
+
+  line-height: 1.35;
+
+  opacity: 0.6;
+}
+
+
+/* =========================
+   IMAGE PANEL
+========================= */
+
+.what-image-panel {
+  position: absolute;
+
+  left: 0px;
+  right: 0px;
+  bottom: 50px;
+
+  height: clamp(120px, 18vh, 220px);
+
+  overflow: hidden;
+  border-left: 10px solid #c00101;
+  border-right: 10px solid #c00101;
+  border-bottom: 10px solid #c00101;
+
+  box-sizing: border-box;
+}
+
+
+.what-image-panel img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  display: block;
+}
+
+
+.what-image-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  background: rgba(0,0,0,0.35);
+}
+
+
+.what-image-label {
+  position: absolute;
+
+  left: 20px;
+  bottom: 15px;
+
+  z-index: 2;
+
+  font-size: 10px;
+
+  letter-spacing: 0.08em;
+
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.what-footer {
+  position: absolute;
+
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+
+  display: flex;
+  justify-content: space-between;
+
+  font-size: 9px;
+
+  letter-spacing: 0.08em;
+
+}
+
+
+@media (max-width: 768px) {
+
+  .what-section {
+  height: auto;
+  min-height: 100svh;
+  padding: 65px 20px 20px;
+  box-sizing: border-box;
+  overflow: visible;
+
+  display: flex;
+  flex-direction: column;
+  }
+
+  .what-intro {
+    display: block;
+    margin-top: 20px;
+  }
+
+  .what-intro h2 {
+    font-size: clamp(44px, 11vw, 76px);
+    line-height: 0.82;
+    transform-origin: left center;
+  }
+
+  .what-intro p {
+    width: 270px;
+    margin: 19px 0 0;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .what-services {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+  row-gap: 0;
+  margin-top: 15px;
+  }
+
+  .what-service {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 8px;
+  padding: 12px 0;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  }
+
+  .what-service h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+  }
+
+  .what-service li {
+    font-size: 12px;
+    line-height: 1.25;
+  }
+
+
+  /* IMAGE STRIP */
+
+  .what-image-panel {
+   display: block;
+  position: relative;
+
+  left: auto;
+  right: auto;
+  bottom: 10px;
+
+  width: 100%;
+  height: 60px;
+
+  margin-top: 20px;
+
+  border-left: 2px solid #c00101;
+  border-right: 2px solid #c00101;
+  border-bottom:2px solid #c00101;
+
+  box-sizing: border-box;
+  flex-shrink: 0;
+  }
+
+  .what-image-panel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+
+  /* FOOTER */
+
+  .what-footer {
+   position: static;
+
+  display: flex;
+  justify-content: space-between;
+
+  width: 100%;
+  margin-top: 12px;
+
+  font-size: 9px;
+  flex-shrink: 0;
+  }
+}
+
+/* =========================
+   WHAT WE DO SEQUENCE
+========================= */
+
+.what-description,
+.what-service {
+  opacity: 0;
+  transform: translateX(-100px);
+  clip-path: inset(0 100% 0 0);
+  
+  transition:
+    opacity 0.8s ease,
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    clip-path 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.servicemask-reveal{
+  overflow: hidden;
+}
+/* 01 — DESCRIPTION */
+
+.what-section:has(.reveal-text.is-visible) .what-description {
+  opacity: 1;
+  transform: translateX(0);
+  clip-path: inset(0 0 0 0);
+  transition-delay: 0.2s;
+}
+
+
+/* 02 — PRINTING & ADVERTISING */
+
+.what-section:has(.reveal-text.is-visible) .service-1 {
+  opacity: 1;
+  transform: translateX(0);
+  clip-path: inset(0 0 0 0);
+  transition-delay: 0.4s;
+}
+
+
+/* 03 — WRAPPING */
+
+.what-section:has(.reveal-text.is-visible) .service-2 {
+  opacity: 1;
+  transform: translateX(0);
+  clip-path: inset(0 0 0 0);
+  transition-delay: 0.6s;
+}
+
+
+/* 04 — BRANDING & SIGNAGE */
+
+.what-section:has(.reveal-text.is-visible) .service-3 {
+  opacity: 1;
+  transform: translateX(0);
+  clip-path: inset(0 0 0 0);
+  transition-delay: 0.8s;
+}
+
+
+/* 05 — VISUAL DESIGN */
+
+.what-section:has(.reveal-text.is-visible) .service-4 {
+  opacity: 1;
+  transform: translateX(0);
+  clip-path: inset(0 0 0 0);
+  transition-delay: 1s;
+}
+
+
+/* =========================================
+   WHAT I DO - LAPTOP RESPONSIVE
+========================================= */
+
+@media (max-height: 850px) and (min-width: 769px) {
+
+  .what-section {
+    height: 100dvh;
+    min-height: 600px;
+    padding: 72px 28px 28px;
+    overflow: hidden;
+  }
+
+  /* HEADER */
+
+  .what-header {
+    font-size: 10px;
+  }
+
+  /* INTRO */
+
+  .what-intro {
+    margin-top: clamp(30px, 4vh, 45px);
+    align-items: flex-end;
+  }
+
+  .what-intro h2 {
+    font-size: clamp(58px, 6.5vw, 100px);
+    line-height: 0.82;
+  }
+
+  .what-intro p {
+    width: clamp(230px, 25vw, 340px);
+    margin: 0 2vw 5px 0;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  /* SERVICES */
+
+  .what-services {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: clamp(28px, 4vh, 42px);
+    position: relative;
+    z-index: 3;
+  }
+
+  .what-service {
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 8px;
+    padding-top: 10px;
+  }
+
+  .what-service-number {
+    font-size: 9px;
+  }
+
+  .what-service h3 {
+    font-size: clamp(15px, 1.3vw, 19px);
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  .what-service li {
+    font-size: clamp(12px, 0.95vw, 15px);
+    line-height: 1.35;
+  }
+
+  /* IMAGE PANEL */
+
+  .what-image-panel {
+    bottom: 48px;
+    height: clamp(95px, 15vh, 145px);
+    border-width: 0 7px 7px;
+    z-index: 1;
+  }
+
+  /* FOOTER */
+
+  .what-footer {
+    left: 20px;
+    right: 20px;
+    bottom: 18px;
+    z-index: 4;
+  }
+
+}
+
+/* EXTRA SHORT LAPTOP */
+
+@media (max-height: 680px) and (min-width: 769px) {
+
+  .what-section {
+    padding-top: 62px;
+  }
+
+  .what-intro {
+    margin-top: 24px;
+  }
+
+  .what-intro h2 {
+    font-size: clamp(50px, 5.5vw, 78px);
+  }
+
+  .what-services {
+   grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+
+  margin-top: clamp(65px, 11vh, 100px);
+
+  position: relative;
+  z-index: 3;
+  }
+
+  .what-image-panel {
+    height: 90px;
+    bottom: 45px;
+  }
+
+}

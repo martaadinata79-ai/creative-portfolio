@@ -1,0 +1,184 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  width: 100%;
+  padding: 28px 32px;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+
+.navbar-logo,
+.menu-button {
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.navbar-logo {
+  padding: 0;
+}
+
+.menu-button {
+  position: relative;
+  z-index: 101;
+  padding: 0;
+}
+
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+
+  display: flex;
+  align-items: center;
+
+  background: rgba(0, 0, 0, 0.65);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-20px);
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease,
+    visibility 0.4s ease;
+}
+
+.menu-overlay.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.menu-list {
+  width: 100%;
+  padding: 0 32px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-item {
+  display: flex;
+  align-items: baseline;
+  gap: 30px;
+
+  width: 100%;
+  padding: 8px 0;
+
+  border: 0;
+  background: none;
+  color: #fff;
+
+  cursor: pointer;
+  text-align: left;
+}
+
+.menu-number {
+  width: 35px;
+
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.menu-label {
+  font-size: clamp(48px, 8vw, 120px);
+  line-height: 0.9;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+
+  transition: transform 0.3s ease;
+}
+
+.menu-item:hover .menu-label {
+  transform: translateX(20px);
+}
+
+@media (max-width: 769px) {
+  .navbar {
+    box-sizing: border-box;
+    padding-left: 28px;
+    padding-right: 28px;
+  
+  }
+
+  .menu-list {
+    padding: 24px 20px;
+  }
+
+  .menu-item {
+    gap: 15px;
+    padding: 5px 0;
+  }
+
+  .menu-label {
+    font-size: clamp(34px, min(12vw, 8vh), 80px);
+  }
+}
+
+/* EXTRA SHORT SCREEN */
+
+@media (max-height: 650px) and (min-width: 769px) {
+  
+  .navbar {
+    box-sizing: border-box;
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+
+  
+  .menu-list {
+    padding: 20px 32px;
+  }
+
+  .menu-item {
+    padding: 2px 0;
+    gap: 24px;
+  }
+
+  .menu-label {
+    font-size: 82px !important;
+    line-height: 1;
+  }
+
+}
+
+.close-icon {
+  position: relative;
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.close-icon span {
+  position: absolute;
+  top: 50%;
+  left: 0;
+
+  width: 14px;
+  height: 1px;
+
+  background: #fff;
+}
+
+.close-icon span:first-child {
+  transform: rotate(45deg);
+}
+
+.close-icon span:last-child {
+  transform: rotate(-45deg);
+}
